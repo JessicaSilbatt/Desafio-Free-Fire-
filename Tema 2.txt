@@ -1,0 +1,116 @@
+/* 
+   Projeto: Desafio Free Fire - Tema 2
+   Aluno: Jesssica Batista
+*/
+
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+typedef struct {
+    char nome[30];
+    char tipo[20];
+    int quantidade;
+} Item;
+
+#define MAX_ITENS 10
+
+Item mochila[MAX_ITENS];
+int totalItens = 0;
+
+void adicionarItem() {
+    if(totalItens >= MAX_ITENS) {
+        printf("Mochila cheia! Nao e possivel adicionar mais itens.\n");
+        return;
+    }
+
+    printf("Digite o nome do item: ");
+    scanf(" %[^\n]", mochila[totalItens].nome); 
+    printf("Digite o tipo do item (arma, municao, cura, etc): ");
+    scanf(" %[^\n]", mochila[totalItens].tipo);
+    printf("Digite a quantidade: ");
+    scanf("%d", &mochila[totalItens].quantidade);
+
+    totalItens++;
+    printf("Item adcionado a mochila com sucesso!\n");
+}
+void listarItens() {
+    if(totalItens == 0) {
+        printf("Mochila vazia.\n");
+        return;
+    }
+
+    printf("Itens na mochila:\n");
+    for(int i = 0; i < totalItens; i++) {
+        printf("Nome: %s | Tipo: %s | Quantidade: %d\n",
+               mochila[i].nome, mochila[i].tipo, mochila[i].quantidade);
+    }
+}
+void buscarItem() {
+    char nomeBusca[30];
+    printf("Digite o nome do item a buscar: ");
+    scanf(" %[^\n]", nomeBusca);
+
+    for(int i = 0; i < totalItens; i++) {
+        if(strcmp(mochila[i].nome, nomeBusca) == 0) {
+            printf("Item encontrado!\nNome: %s | Tipo: %s | Quantidade: %d\n",
+                   mochila[i].nome, mochila[i].tipo, mochila[i].quantidade);
+            return;
+        }
+    }
+    printf("Item nao encontrado.\n");
+}
+void removerItem() {
+    char nomeRemover[30];
+    printf("Digite o nome do item a remover: ");
+    scanf(" %[^\n]", nomeRemover);
+
+    for(int i = 0; i < totalItens; i++) {
+        if(strcmp(mochila[i].nome, nomeRemover) == 0) {
+            // desloca os itens à frente para preencher o espaço
+            for(int j = i; j < totalItens - 1; j++) {
+                mochila[j] = mochila[j + 1];
+            }
+            totalItens--;
+            printf("Item removido com sucesso!\n");
+            return;
+        }
+    }
+    printf("Item nao encontrado.\n");
+}
+int main() {
+    int opcao;
+
+    do {
+        printf("\n=== Sistema de Inventario ===\n");
+        printf("1. Inserir item\n");
+        printf("2. Remover item\n");
+        printf("3. Listar itens\n");
+        printf("4. Buscar item\n");
+        printf("0. Sair\n");
+        printf("Escolha uma opcao: ");
+        scanf("%d", &opcao);
+
+        switch(opcao) {
+            case 1:
+                adicionarItem();
+                break;
+            case 2:
+                removerItem();
+                break;
+            case 3:
+                listarItens();
+                break;
+            case 4:
+                buscarItem();
+                break;
+            case 0:
+                printf("Saindo...\n");
+                break;
+            default:
+                printf("Opcao invalida!\n");
+        }
+    } while(opcao != 0);
+
+    return 0;
+}
